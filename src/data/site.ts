@@ -8,7 +8,7 @@ export const site = {
   name: 'Substance Films',
   title: 'Substance Films — Brand films, documentaries & campaigns. Edinburgh.',
   description:
-    'Substance Films is a production company in Leith, Edinburgh, making brand films, documentaries and campaigns. Connection first, craft as a given.',
+    'Substance Films is a studio in Leith, Edinburgh, making brand films, documentaries and campaigns about real people and real stories.',
   email: '[hello@substance.film]',
   location: 'Leith, Edinburgh',
   coords: '55.9755° N, 3.1726° W',
@@ -19,35 +19,56 @@ export const site = {
   ],
 };
 
+// A "resolving" frame: rests as a dithered still, then steps through two
+// pixel stages into full colour (or a playing video) on hover / when in view.
+export type Frames = {
+  dither: string; // the brand dither still
+  a: string; // chunky pixel stage
+  b: string; // finer pixel stage
+  color: string; // full-colour frame (also used as the video poster)
+  video?: string; // optional short muted .mp4 loop, e.g. '/work/loch.mp4'
+};
+
 export const hero = {
-  headline: 'Films with substance.',
-  intro: 'Brand films, documentaries and campaigns. Made in Edinburgh. Connection first, craft as a given.',
-  // Reel: leave videoSrc empty to show the placeholder frame.
-  // Short silent loop → put an .mp4 in /public (e.g. /reel-loop.mp4) and set videoSrc: '/reel-loop.mp4'.
-  // Keep loops small (under ~8 MB). Host the full reel on Vimeo and set fullReelUrl.
-  videoSrc: '',
-  poster: '',
-  fullReelUrl: '#',
+  headline: 'Real people. Real stories.',
+  intro: 'Brand films, documentaries and campaigns from Edinburgh.',
+  frames: {
+    dither: '/work/hero-dither.png',
+    a: '/work/hero-a.png',
+    b: '/work/hero-b.png',
+    color: '/work/hero.jpg',
+    video: '', // put a short silent loop here when ready
+  } as Frames,
+  label: 'Showreel 2026',
   reelLength: '01:30',
+  fullReelUrl: '#',
 };
 
 export type Project = {
-  frame: string;
   title: string;
   kind: string;
-  director: string;
-  dop: string;
-  format: string;
-  image?: string; // e.g. '/work/founder-film.jpg' (3:2 works best)
+  line: string; // one-line description
+  length: string;
+  frames: Frames;
   href?: string;
 };
 
+const f = (name: string): Frames => ({
+  dither: `/work/${name}-dither.png`,
+  a: `/work/${name}-a.png`,
+  b: `/work/${name}-b.png`,
+  color: `/work/${name}.jpg`,
+});
+
 export const projects: Project[] = [
-  { frame: '01A', title: '[Founder film]', kind: 'Brand film', director: 'Ross Scott', dop: '[Name]', format: '[Camera] · [Lens] · 2.39:1' },
-  { frame: '02A', title: '[Documentary]', kind: 'Documentary', director: 'Ross Scott', dop: '[Name]', format: '[Camera] · [Lens] · 1.85:1' },
-  { frame: '03A', title: '[Campaign]', kind: 'Ad campaign', director: 'Ross Scott', dop: '[Name]', format: '[Camera] · [Lens] · 16:9' },
-  { frame: '04A', title: '[Social series]', kind: 'Social', director: 'Ross Scott', dop: '[Name]', format: '[Camera] · [Lens] · 9:16' },
+  { title: '[Documentary title]', kind: 'Documentary', line: '[One line on the story.]', length: '02:14', frames: f('loch') },
+  { title: '[Brand film title]', kind: 'Brand film', line: '[One line on the story.]', length: '01:30', frames: f('glen') },
+  { title: '[Campaign title]', kind: 'Campaign', line: '[One line on the story.]', length: '00:45', frames: f('quiraing') },
 ];
 
-export const approach =
-  'Horizontal on set. People before kit. The craft is a given — the connection is the work.';
+export const about = {
+  statement:
+    'We make films about people and places worth paying attention to, for brands that would rather be remembered than skipped.',
+  proof: '15 years on projects big and small, for clients including Netflix, Google, Red Bull and BBC.',
+  services: ['Brand films', 'Documentary', 'Campaigns', 'Founder stories', 'Social content'],
+};

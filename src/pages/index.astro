@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
 import Work from '../components/Work.astro';
-import Approach from '../components/Approach.astro';
+import About from '../components/About.astro';
 import Footer from '../components/Footer.astro';
 ---
 <Base>
@@ -11,7 +11,36 @@ import Footer from '../components/Footer.astro';
   <main>
     <Hero />
     <Work />
-    <Approach />
+    <About />
   </main>
   <Footer />
 </Base>
+
+<script>
+  // Dither → film: develop frames on hover/focus (mouse) or when they
+  // scroll into view (touch screens). Videos play while developed.
+  const items = document.querySelectorAll<HTMLElement>('[data-hover]');
+  const on = (el: HTMLElement) => {
+    el.classList.add('is-on');
+    el.querySelector('video')?.play().catch(() => {});
+  };
+  const off = (el: HTMLElement) => {
+    el.classList.remove('is-on');
+    el.querySelector('video')?.pause();
+  };
+  const canHover = window.matchMedia('(hover: hover)').matches;
+  if (canHover) {
+    items.forEach((el) => {
+      el.addEventListener('mouseenter', () => on(el));
+      el.addEventListener('mouseleave', () => off(el));
+      el.addEventListener('focus', () => on(el));
+      el.addEventListener('blur', () => off(el));
+    });
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => (e.isIntersecting ? on(e.target as HTMLElement) : off(e.target as HTMLElement))),
+      { threshold: 0.6 },
+    );
+    items.forEach((el) => io.observe(el));
+  }
+</script>

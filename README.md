@@ -6,9 +6,10 @@ Static Astro site for Substance Films.
 
 Words, projects, links and the reel all live in **`src/data/site.ts`**. Anything in `[square brackets]` is a placeholder.
 
-- **Project stills:** put images in `public/work/` (3:2 works best) and set `image: '/work/your-file.jpg'` on the project.
-- **Hero loop:** put a short, silent, compressed `.mp4` in `public/` (aim for under ~8 MB) and set `videoSrc`. Host the full reel on Vimeo and set `fullReelUrl`.
-- **Logo:** `public/wordmark-mustard.png` is a stand-in cut from a screenshot. Replace it with the designer's SVG when available.
+- **Look:** Portra palette, Outfit + JetBrains Mono. Every frame rests as a two-colour dither and "develops" into full colour (or a playing video) on hover, or when scrolled into view on phones. See `src/components/Resolve.astro`.
+- **Project frames:** each project needs four files in `public/work/`: `name-dither.png`, `name-a.png`, `name-b.png` (pixel stages) and `name.jpg` (full colour). Ask Claude to generate them from any frame.
+- **Video:** add `video: '/work/name.mp4'` to a project's frames (short, silent, compressed, under ~8 MB). Host the full reel on Vimeo and set `fullReelUrl`.
+- **Logo:** `public/wordmark-plum.png` and `wordmark-cream.png` are stand-ins cut from a screenshot. Replace with the designer's SVGs when available.
 
 ## Commands
 

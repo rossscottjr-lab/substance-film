@@ -1,113 +1,50 @@
 ---
+import Resolve from './Resolve.astro';
 import { projects } from '../data/site';
 ---
 <section id="work" class="work">
   <div class="bar mono">
-    <span>Selected work / contact sheet</span>
-    <span>Roll 01 · {String(projects.length).padStart(2, '0')} frames</span>
+    <span>Selected work</span>
+    <span>{String(projects.length).padStart(2, '0')} films</span>
   </div>
-  <div class="sheet">
+  <div class="grid">
     {projects.map((p) => (
-      <a href={p.href ?? '#'} class="frame">
-        <div class="edge mono">
-          <span>▸ {p.frame}</span>
-          <span>SUBSTANCE 5219</span>
-        </div>
-        <div class="still-wrap">
-          {p.image ? (
-            <img class="still" src={p.image} alt="" loading="lazy" />
-          ) : (
-            <div class="still placeholder" aria-hidden="true"><span>[ STILL ]</span></div>
-          )}
-          <div class="notes">
-            <span>DIR. {p.director}</span>
-            <span>DOP {p.dop}</span>
-            <span class="fmt">{p.format}</span>
-          </div>
-        </div>
+      <a href={p.href ?? '#'} class="card" data-hover>
+        <Resolve frames={p.frames} alt={`${p.kind}: ${p.title}`} ratio="4 / 5">
+          <span class="tag mono">▶ Playing · {p.length}</span>
+        </Resolve>
         <div class="caption">
           <span class="title">{p.title}</span>
           <span class="kind mono">{p.kind}</span>
         </div>
+        <p class="line">{p.line}</p>
       </a>
     ))}
   </div>
 </section>
 
 <style>
-  .work { padding: 0 var(--gutter) 80px; }
+  .work { padding: 0 var(--gutter) clamp(64px, 8vw, 120px); }
   .bar {
     display: flex;
     justify-content: space-between;
     gap: 16px;
     padding: 16px 0;
+    margin-bottom: 24px;
     border-top: 1px solid var(--rule);
-    color: var(--paper-faint);
+    color: var(--ink-soft);
   }
-  .sheet {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    border-top: 1px solid var(--rule);
-    border-left: 1px solid var(--rule);
-  }
-  .frame {
-    display: block;
-    padding: 16px;
-    border-right: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-  }
-  .frame:focus-visible { outline-offset: -1px; }
-  .edge {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--mustard);
-  }
-  .still-wrap { position: relative; aspect-ratio: 3 / 2; background: #1c1c1a; overflow: hidden; }
-  .still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: filter 0.25s ease; }
-  .placeholder {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(160deg, #2a2622, #141312);
-    font-family: var(--mono);
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: rgba(234, 230, 223, 0.35);
-  }
-  .notes {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    gap: 6px;
-    padding: 16px;
-    font-family: var(--mono);
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--paper);
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(16px, 2vw, 28px); }
+  .card { display: block; }
+  .card:hover { color: var(--plum); }
+  .tag {
+    position: absolute; z-index: 2; left: 14px; bottom: 14px;
+    padding: 6px 10px; background: var(--plum); color: var(--cream); font-size: 11px;
     opacity: 0;
-    transition: opacity 0.25s ease;
   }
-  .fmt { color: var(--mustard); }
-  .frame:hover .notes, .frame:focus-visible .notes { opacity: 1; }
-  .frame:hover .still, .frame:focus-visible .still { filter: brightness(0.35); }
-  .frame:hover { color: var(--paper); }
-  .caption {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-    margin-top: 14px;
-  }
-  .title { font-weight: 800; font-size: 18px; letter-spacing: -0.01em; text-transform: uppercase; }
-  .kind { font-size: 10px; color: var(--paper-faint); white-space: nowrap; }
-
-  /* Touch screens have no hover: show the notes strip permanently */
-  @media (hover: none) {
-    .notes { opacity: 1; background: linear-gradient(0deg, rgba(10, 10, 9, 0.85), rgba(10, 10, 9, 0) 70%); }
-  }
+  :global(.is-on) .tag { opacity: 1; }
+  .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; }
+  .title { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
+  .kind { font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
+  .line { margin: 6px 0 0; font-weight: 300; font-size: 16px; color: var(--ink-soft); }
 </style>

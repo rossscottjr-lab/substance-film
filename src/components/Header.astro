@@ -1,16 +1,16 @@
 ---
 const links = [
-  { n: '01', label: 'Work', href: '#work' },
-  { n: '02', label: 'Approach', href: '#approach' },
-  { n: '03', label: 'Contact', href: '#contact' },
+  { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
 ];
 ---
 <header>
   <a href="/" class="logo" aria-label="Substance Films — home">
-    <img src="/wordmark-mustard.png" alt="Substance" width="2002" height="310" />
+    <img src="/wordmark-plum.png" alt="Substance" width="2002" height="310" />
   </a>
   <nav aria-label="Main" class="mono">
-    {links.map((l) => <a href={l.href}>[{l.n}] {l.label}</a>)}
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
   </nav>
 </header>
 
@@ -22,10 +22,9 @@ const links = [
     align-items: center;
     gap: 16px;
     padding: 20px var(--gutter);
-    border-bottom: 1px solid var(--rule);
   }
   .logo { display: flex; align-items: center; padding: 10px 0; }
   .logo img { height: 26px; width: auto; }
-  nav { display: flex; flex-wrap: wrap; gap: clamp(16px, 2.4vw, 32px); }
+  nav { display: flex; flex-wrap: wrap; gap: clamp(18px, 2.6vw, 36px); }
   nav a { padding: 12px 0; }
 </style>

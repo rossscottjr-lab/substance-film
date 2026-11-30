@@ -1,30 +1,30 @@
-@import '@fontsource/archivo/800.css';
-@import '@fontsource/archivo/900.css';
+@import '@fontsource/outfit/300.css';
+@import '@fontsource/outfit/400.css';
+@import '@fontsource/outfit/700.css';
 @import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
 
+/* Portra palette — see brand-foundation.md */
 :root {
-  --ink: #121211;
-  --ink-deep: #0a0a09;
-  --paper: #eae6df;
-  --paper-dim: rgba(234, 230, 223, 0.7);
-  --paper-faint: rgba(234, 230, 223, 0.6);
-  --rule: rgba(234, 230, 223, 0.15);
-  --mustard: #eebe60;
-  --brick: #c8433a;
-  --sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --plum: #2b1d2e;
+  --peach: #f0b49a;
+  --lilac: #b8a9d9;
+  --teal: #2f5d62;
+  --cream: #f4eee6;
+  --ink-soft: rgba(43, 29, 46, 0.72);
+  --rule: rgba(43, 29, 46, 0.18);
+  --sans: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
   --gutter: clamp(20px, 3.4vw, 48px);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { background: var(--ink); color: var(--paper); scroll-behavior: smooth; }
-body { margin: 0; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+html { background: var(--cream); color: var(--plum); scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--sans); font-weight: 400; -webkit-font-smoothing: antialiased; }
 
-a { color: var(--paper); text-decoration: none; }
-a:hover { color: var(--mustard); }
-:focus-visible { outline: 1px solid var(--mustard); outline-offset: 3px; }
+a { color: var(--plum); text-decoration: none; }
+a:hover { color: var(--teal); }
+:focus-visible { outline: 2px solid var(--plum); outline-offset: 3px; }
 
 img, video { display: block; max-width: 100%; }
 
@@ -40,13 +40,12 @@ img, video { display: block; max-width: 100%; }
   inset: 0;
   z-index: 50;
   pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: screen;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
   background-image: url('/grain.png');
   background-size: 256px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  * { transition: none !important; }
 }

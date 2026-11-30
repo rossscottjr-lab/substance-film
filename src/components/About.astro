@@ -1,0 +1,36 @@
+---
+import { about } from '../data/site';
+---
+<section id="about" class="about">
+  <span class="mono label">About</span>
+  <div class="body">
+    <p class="statement">{about.statement}</p>
+    <p class="proof">{about.proof}</p>
+    <ul class="mono services">
+      {about.services.map((s) => <li>{s}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 48px;
+    padding: clamp(48px, 6vw, 88px) var(--gutter);
+    border-top: 1px solid var(--rule);
+  }
+  .label { flex: 0 0 180px; color: var(--ink-soft); }
+  .body { flex: 1 1 560px; min-width: 0; }
+  .statement {
+    margin: 0;
+    max-width: 26ch;
+    font-weight: 700;
+    font-size: clamp(28px, 3.4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .proof { margin: 24px 0 0; max-width: 52ch; font-weight: 300; font-size: 19px; line-height: 1.5; color: var(--ink-soft); }
+  .services { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 0; padding: 0; list-style: none; }
+  .services li { padding: 8px 12px; background: var(--lilac); color: var(--plum); font-size: 11px; }
+</style>
