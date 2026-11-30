@@ -29,6 +29,11 @@ export type Frames = {
   video?: string; // optional short muted .mp4 loop, e.g. '/work/loch.mp4'
 };
 
+// Where the full film plays when someone clicks "Play film".
+// Mux: paste the asset's Playback ID. Vimeo: paste the numeric video ID.
+// Leave both empty and the player shows a "coming soon" card.
+export type Film = { mux?: string; vimeo?: string };
+
 export const hero = {
   headline: 'Real people. Real stories.',
   intro: 'Brand films, documentaries and campaigns from Edinburgh.',
@@ -39,6 +44,7 @@ export const hero = {
     color: '/work/hero.jpg',
     video: '', // put a short silent loop here when ready
   } as Frames,
+  film: { mux: '', vimeo: '' } as Film,
   label: 'Showreel 2026',
   reelLength: '01:30',
   fullReelUrl: '#',
@@ -50,7 +56,7 @@ export type Project = {
   line: string; // one-line description
   length: string;
   frames: Frames;
-  href?: string;
+  film?: Film;
 };
 
 const f = (name: string): Frames => ({
@@ -61,9 +67,9 @@ const f = (name: string): Frames => ({
 });
 
 export const projects: Project[] = [
-  { title: '[Documentary title]', kind: 'Documentary', line: '[One line on the story.]', length: '02:14', frames: f('loch') },
-  { title: '[Brand film title]', kind: 'Brand film', line: '[One line on the story.]', length: '01:30', frames: f('glen') },
-  { title: '[Campaign title]', kind: 'Campaign', line: '[One line on the story.]', length: '00:45', frames: f('quiraing') },
+  { title: '[Documentary title]', kind: 'Documentary', line: '[One line on the story.]', length: '02:14', frames: f('loch'), film: { mux: '' } },
+  { title: '[Brand film title]', kind: 'Brand film', line: '[One line on the story.]', length: '01:30', frames: f('glen'), film: { mux: '' } },
+  { title: '[Campaign title]', kind: 'Campaign', line: '[One line on the story.]', length: '00:45', frames: f('quiraing'), film: { mux: '' } },
 ];
 
 export const about = {

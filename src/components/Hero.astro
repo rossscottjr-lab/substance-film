@@ -8,10 +8,20 @@ import { hero } from '../data/site';
     <p>{hero.intro}</p>
   </div>
 
-  <a class="reel" href={hero.fullReelUrl} data-hover>
+  <a
+    class="reel"
+    href="#"
+    data-hover
+    data-play
+    data-title={hero.label}
+    data-mux={hero.film.mux ?? ''}
+    data-vimeo={hero.film.vimeo ?? ''}
+    data-poster={hero.frames.color}
+    aria-label={`Play ${hero.label}`}
+  >
     <Resolve frames={hero.frames} alt="Highland glen at dusk, dithered in plum and peach" ratio="2.39 / 1" eager>
       <img class="mark" src="/wordmark-cream.png" alt="" aria-hidden="true" width="2002" height="310" />
-      <span class="tag mono">▶ {hero.label} · {hero.reelLength}</span>
+      <span class="tag mono">▶ Play {hero.label} · {hero.reelLength}</span>
       <span class="roll mono">Roll 01 · 2.39:1</span>
     </Resolve>
   </a>
@@ -40,7 +50,7 @@ import { hero } from '../data/site';
   .mark { position: absolute; z-index: 2; left: 4%; bottom: 9%; width: 40%; height: auto; }
   .tag {
     position: absolute; z-index: 2; right: 4%; top: 7%;
-    padding: 8px 12px; background: var(--plum); color: var(--cream);
+    padding: 10px 14px; background: var(--peach); color: var(--plum);
     opacity: 0; transition: opacity 0.2s steps(1);
   }
   .roll { position: absolute; z-index: 2; right: 4%; bottom: 9%; color: var(--peach); }

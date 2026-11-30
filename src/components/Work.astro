@@ -9,9 +9,22 @@ import { projects } from '../data/site';
   </div>
   <div class="grid">
     {projects.map((p) => (
-      <a href={p.href ?? '#'} class="card" data-hover>
+      <a
+        href="#work"
+        class="card"
+        data-hover
+        data-play
+        data-title={p.title}
+        data-mux={p.film?.mux ?? ''}
+        data-vimeo={p.film?.vimeo ?? ''}
+        data-poster={p.frames.color}
+        aria-label={`Play film: ${p.title}`}
+      >
         <Resolve frames={p.frames} alt={`${p.kind}: ${p.title}`} ratio="4 / 5">
-          <span class="tag mono">▶ Playing · {p.length}</span>
+          <div class="ovl">
+            <span class="ovl-title">{p.title}</span>
+            <span class="play mono">▶ Play film · {p.length}</span>
+          </div>
         </Resolve>
         <div class="caption">
           <span class="title">{p.title}</span>
@@ -35,16 +48,23 @@ import { projects } from '../data/site';
     color: var(--ink-soft);
   }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(16px, 2vw, 28px); }
-  .card { display: block; }
+  .card { display: block; cursor: pointer; }
   .card:hover { color: var(--plum); }
-  .tag {
-    position: absolute; z-index: 2; left: 14px; bottom: 14px;
-    padding: 6px 10px; background: var(--plum); color: var(--cream); font-size: 11px;
+  .ovl {
+    position: absolute; z-index: 2; inset: auto 0 0 0;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
+    padding: 56px 18px 18px;
+    background: linear-gradient(0deg, rgba(43, 29, 46, 0.85), rgba(43, 29, 46, 0));
+    color: var(--cream);
     opacity: 0;
   }
-  :global(.is-on) .tag { opacity: 1; }
+  :global(.is-on) .ovl { animation: show 0.6s steps(1) forwards; }
+  @keyframes show { 0% { opacity: 0; } 66% { opacity: 1; } 100% { opacity: 1; } }
+  .ovl-title { font-weight: 700; font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; }
+  .play { padding: 9px 12px; background: var(--peach); color: var(--plum); font-size: 11px; }
   .caption { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-top: 14px; }
   .title { font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
   .kind { font-size: 11px; color: var(--ink-soft); white-space: nowrap; }
   .line { margin: 6px 0 0; font-weight: 300; font-size: 16px; color: var(--ink-soft); }
+  @media (prefers-reduced-motion: reduce) { :global(.is-on) .ovl { animation: none; opacity: 1; } }
 </style>
