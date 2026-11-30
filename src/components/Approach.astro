@@ -1,0 +1,27 @@
+---
+import { approach } from '../data/site';
+---
+<section id="approach" class="approach">
+  <span class="mono label">[02] Approach</span>
+  <p>{approach}</p>
+</section>
+
+<style>
+  .approach {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    padding: 64px var(--gutter);
+    border-top: 1px solid var(--rule);
+  }
+  .label { flex: 0 0 200px; color: var(--paper-faint); }
+  p {
+    flex: 1 1 520px;
+    margin: 0;
+    max-width: 28ch;
+    font-weight: 800;
+    font-size: clamp(28px, 3.2vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+</style>

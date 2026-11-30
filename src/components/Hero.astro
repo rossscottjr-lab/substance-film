@@ -1,0 +1,112 @@
+---
+import { hero } from '../data/site';
+---
+<section class="hero">
+  <div class="intro">
+    <h1>{hero.headline}</h1>
+    <p class="mono-body">{hero.intro}</p>
+  </div>
+
+  <div class="reel mono">
+    {hero.videoSrc ? (
+      <video
+        src={hero.videoSrc}
+        poster={hero.poster || undefined}
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="metadata"
+        aria-label="Showreel excerpt"
+      />
+    ) : (
+      <div class="glow" aria-hidden="true" />
+    )}
+    <span class="tl"><span class="rec">●</span> REC&nbsp; SHOWREEL_2026</span>
+    <span class="tr">2.39:1 · 24 FPS</span>
+    <span class="bl">TC 00:00:00:00</span>
+    <span class="br">SUBSTANCE / ROLL 01</span>
+    <span class="corner c1" aria-hidden="true"></span>
+    <span class="corner c2" aria-hidden="true"></span>
+    <a class="play" href={hero.fullReelUrl}>
+      <svg width="10" height="12" viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0 L10 6 L0 12 Z" fill="currentColor"></path></svg>
+      Play reel — {hero.reelLength}
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero { padding: clamp(32px, 4vw, 48px) var(--gutter) 64px; }
+  .intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+  h1 {
+    margin: 0;
+    max-width: 14ch;
+    font-weight: 900;
+    font-size: clamp(44px, 7vw, 104px);
+    line-height: 0.9;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+  }
+  .mono-body {
+    margin: 0;
+    max-width: 34ch;
+    font-family: var(--mono);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--paper-dim);
+  }
+  .reel {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2.39 / 1;
+    background: var(--ink-deep);
+    border: 1px solid var(--rule);
+    font-size: 11px;
+    color: var(--paper-faint);
+    overflow: hidden;
+  }
+  .reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 45%, rgba(238, 190, 96, 0.12), rgba(10, 10, 9, 0) 60%);
+  }
+  .tl, .tr, .bl, .br { position: absolute; z-index: 2; }
+  .tl { top: 16px; left: 20px; }
+  .tr { top: 16px; right: 20px; }
+  .bl { bottom: 16px; left: 20px; }
+  .br { bottom: 16px; right: 20px; }
+  .rec { color: var(--brick); }
+  .corner { position: absolute; z-index: 2; width: 16px; height: 16px; }
+  .c1 { top: 40px; left: 20px; border-top: 1px solid var(--mustard); border-left: 1px solid var(--mustard); }
+  .c2 { bottom: 40px; right: 20px; border-bottom: 1px solid var(--mustard); border-right: 1px solid var(--mustard); }
+  .play {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 22px;
+    border: 1px solid rgba(234, 230, 223, 0.4);
+    background: rgba(10, 10, 9, 0.35);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+  .play:hover { border-color: var(--mustard); }
+
+  @media (max-width: 640px) {
+    .tr, .br { display: none; }
+    .corner { display: none; }
+  }
+</style>

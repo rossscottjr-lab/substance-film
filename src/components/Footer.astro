@@ -1,0 +1,36 @@
+---
+import { site } from '../data/site';
+const mail = site.email.replace(/[\[\]]/g, '');
+---
+<div class="signoff">
+  <img src="/wordmark-mustard.png" alt="" aria-hidden="true" width="2002" height="310" loading="lazy" />
+</div>
+<footer id="contact" class="mono">
+  <span>Substance Films — {site.location}</span>
+  <a href={`mailto:${mail}`}>{site.email}</a>
+  <span class="social">
+    {site.social.map((s, i) => (
+      <>
+        {i > 0 && ' · '}
+        <a href={s.href}>{s.label}</a>
+      </>
+    ))}
+  </span>
+  <span>{site.coords}</span>
+</footer>
+
+<style>
+  .signoff { padding: 64px var(--gutter) 32px; border-top: 1px solid var(--rule); }
+  .signoff img { width: 100%; height: auto; }
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px 24px;
+    padding: 24px var(--gutter) 40px;
+    color: var(--paper-dim);
+    letter-spacing: 0.06em;
+  }
+  footer a { color: var(--paper-dim); }
+  footer a:hover { color: var(--mustard); }
+</style>
