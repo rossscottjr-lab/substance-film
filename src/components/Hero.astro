@@ -19,9 +19,9 @@ import { hero } from '../data/site';
     data-poster={hero.frames.color}
     aria-label={`Play ${hero.label}`}
   >
-    <Resolve frames={hero.frames} alt="Highland glen at dusk, dithered in plum and peach" ratio="2.39 / 1" eager>
+    <Resolve frames={hero.frames} alt="Musician playing acoustic guitar in a warehouse, from the Substance showreel" ratio="2.39 / 1" eager>
       <img class="mark" src="/wordmark-cream.png" alt="" aria-hidden="true" width="2002" height="310" />
-      <span class="tag mono">▶ Play {hero.label}{hero.reelLength && ` · ${hero.reelLength}`}</span>
+      <span class="tag mono">▶ Play{hero.reelLength && ` · ${hero.reelLength}`}</span>
       <span class="roll mono">Roll 01 · 2.39:1</span>
     </Resolve>
   </a>
@@ -49,8 +49,8 @@ import { hero } from '../data/site';
   .reel { display: block; }
   .mark { position: absolute; z-index: 2; left: 4%; bottom: 9%; width: 40%; height: auto; }
   .tag {
-    position: absolute; z-index: 2; right: 4%; top: 7%;
-    padding: 10px 14px; background: var(--peach); color: var(--plum);
+    position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%);
+    padding: 14px 20px; background: var(--peach); color: var(--plum); letter-spacing: 0.12em; white-space: nowrap;
     opacity: 0; transition: opacity 0.2s steps(1);
   }
   .roll { position: absolute; z-index: 2; right: 4%; bottom: 9%; color: var(--peach); }

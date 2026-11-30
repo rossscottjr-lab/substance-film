@@ -38,15 +38,15 @@ export const hero = {
   headline: 'Real people. Real stories.',
   intro: 'Brand films, documentaries and campaigns from Edinburgh.',
   frames: {
-    dither: '/work/hero-dither.png',
-    a: '/work/hero-a.png',
-    b: '/work/hero-b.png',
-    color: '/work/hero.jpg',
+    dither: '/work/reel-dither.png',
+    a: '/work/reel-a.png',
+    b: '/work/reel-b.png',
+    color: '/work/reel.jpg',
     video: '', // put a short silent loop here when ready
   } as Frames,
   film: { vimeo: '500105691' } as Film, // placeholder: older showreel
   label: 'Showreel',
-  reelLength: '',
+  reelLength: '01:55',
   fullReelUrl: '#',
 };
 
@@ -67,29 +67,28 @@ const f = (name: string): Frames => ({
 });
 
 export const projects: Project[] = [
-  // Frames are landscape stand-ins until we dither a still from each film.
   {
     title: 'Bebello',
     kind: 'Brand film',
     line: 'Promo film for the Bebello baby bottle washer.',
-    length: '',
-    frames: f('glen'),
+    length: '01:07',
+    frames: f('bebello'),
     film: { vimeo: '922436691' },
   },
   {
     title: 'Jonathan Freemantle',
     kind: 'Documentary',
     line: 'The artist on his portrait series of the inimitable Richard Demarco.',
-    length: '',
-    frames: f('loch'),
+    length: '02:50',
+    frames: f('freemantle'),
     film: { vimeo: '480467798' },
   },
   {
     title: 'Modern Guilt — Talking to Myself',
     kind: 'Music video',
     line: 'Official music video for the London band.',
-    length: '',
-    frames: f('quiraing'),
+    length: '03:23',
+    frames: f('modern-guilt'),
     film: { vimeo: '916723711' },
   },
 ];
