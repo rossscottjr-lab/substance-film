@@ -23,7 +23,7 @@ import { projects } from '../data/site';
         <Resolve frames={p.frames} alt={`${p.kind}: ${p.title}`} ratio="4 / 5">
           <div class="ovl">
             <span class="ovl-title">{p.title}</span>
-            <span class="play mono">▶ Play film · {p.length}</span>
+            <span class="play mono">▶ Play film{p.length && ` · ${p.length}`}</span>
           </div>
         </Resolve>
         <div class="caption">

@@ -21,7 +21,7 @@ import { hero } from '../data/site';
   >
     <Resolve frames={hero.frames} alt="Highland glen at dusk, dithered in plum and peach" ratio="2.39 / 1" eager>
       <img class="mark" src="/wordmark-cream.png" alt="" aria-hidden="true" width="2002" height="310" />
-      <span class="tag mono">▶ Play {hero.label} · {hero.reelLength}</span>
+      <span class="tag mono">▶ Play {hero.label}{hero.reelLength && ` · ${hero.reelLength}`}</span>
       <span class="roll mono">Roll 01 · 2.39:1</span>
     </Resolve>
   </a>

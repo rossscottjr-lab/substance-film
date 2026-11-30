@@ -44,9 +44,9 @@ export const hero = {
     color: '/work/hero.jpg',
     video: '', // put a short silent loop here when ready
   } as Frames,
-  film: { mux: '', vimeo: '' } as Film,
-  label: 'Showreel 2026',
-  reelLength: '01:30',
+  film: { vimeo: '500105691' } as Film, // placeholder: older showreel
+  label: 'Showreel',
+  reelLength: '',
   fullReelUrl: '#',
 };
 
@@ -67,9 +67,31 @@ const f = (name: string): Frames => ({
 });
 
 export const projects: Project[] = [
-  { title: '[Documentary title]', kind: 'Documentary', line: '[One line on the story.]', length: '02:14', frames: f('loch'), film: { mux: '' } },
-  { title: '[Brand film title]', kind: 'Brand film', line: '[One line on the story.]', length: '01:30', frames: f('glen'), film: { mux: '' } },
-  { title: '[Campaign title]', kind: 'Campaign', line: '[One line on the story.]', length: '00:45', frames: f('quiraing'), film: { mux: '' } },
+  // Frames are landscape stand-ins until we dither a still from each film.
+  {
+    title: 'Bebello',
+    kind: 'Brand film',
+    line: 'Promo film for the Bebello baby bottle washer.',
+    length: '',
+    frames: f('glen'),
+    film: { vimeo: '922436691' },
+  },
+  {
+    title: 'Jonathan Freemantle',
+    kind: 'Documentary',
+    line: 'The artist on his portrait series of the inimitable Richard Demarco.',
+    length: '',
+    frames: f('loch'),
+    film: { vimeo: '480467798' },
+  },
+  {
+    title: 'Modern Guilt — Talking to Myself',
+    kind: 'Music video',
+    line: 'Official music video for the London band.',
+    length: '',
+    frames: f('quiraing'),
+    film: { vimeo: '916723711' },
+  },
 ];
 
 export const about = {
