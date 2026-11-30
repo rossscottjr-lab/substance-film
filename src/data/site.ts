@@ -93,6 +93,41 @@ export const projects: Project[] = [
   },
 ];
 
+// Studio page (/studio). Anything in [brackets] needs confirming with Paul.
+export const studio = {
+  name: 'Studio128',
+  address: '128 Pitt Street, Leith, Edinburgh EH6 4DD',
+  intro:
+    'Our home base. A former steel foundry in Leith, now one of Edinburgh’s largest photography and film studios, and where we shoot a lot of our work.',
+  teaser: 'Based at Studio128 in Leith. Shoot with us and the studio comes at a discount.',
+  options: [
+    {
+      label: 'Shoot with Substance',
+      body: 'Book a production with us and the studio comes at a reduced rate, built straight into your quote. One booking, one invoice.',
+      note: '[X]% off standard studio hire',
+    },
+    {
+      label: 'Hire the studio',
+      body: 'Just need the space? Hire Studio128 directly, with or without crew. Get in touch and we’ll put you in touch with the studio.',
+      note: 'Standard rates below',
+    },
+  ],
+  rates: [
+    { item: 'Half day', detail: '[4 hours]', price: '[£—]' },
+    { item: 'Full day', detail: '[8–10 hours]', price: '[£—]' },
+    { item: 'Evenings & weekends', detail: '[by arrangement]', price: '[£—]' },
+    { item: 'With a Substance production', detail: 'Studio time on your quote', price: '[X]% off' },
+  ],
+  specs: [
+    { k: 'Space', v: '[Size — confirm with Paul]' },
+    { k: 'Light', v: '[Natural daylight, fully blackout-able — confirm]' },
+    { k: 'Backdrops', v: '[Infinity cove / paper rolls — confirm]' },
+    { k: 'Power & kit', v: '[Lighting and grip available — confirm]' },
+    { k: 'Access', v: '[Ground floor, load-in — confirm]' },
+    { k: 'Parking', v: 'Free on-street parking' },
+  ],
+};
+
 export const about = {
   statement:
     'We make films about people and places worth paying attention to, for brands that would rather be remembered than skipped.',

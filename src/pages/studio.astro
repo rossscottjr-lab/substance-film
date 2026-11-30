@@ -1,0 +1,132 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site, studio } from '../data/site';
+const mail = site.email.replace(/[\[\]]/g, '');
+const subject = encodeURIComponent('Studio128 enquiry');
+---
+<Base
+  title="Studio128, Leith — Substance Films"
+  description="Shoot at Studio128 in Leith, Edinburgh. Hire the studio, or book a production with Substance Films and get the studio at a reduced rate."
+>
+  <Header />
+  <main>
+    <section class="hero">
+      <span class="mono eyebrow">The studio · {studio.address}</span>
+      <h1>{studio.name}, <span>Leith.</span></h1>
+      <p class="intro">{studio.intro}</p>
+      <div class="frame" role="img" aria-label="Studio photo coming soon">
+        <span class="mono">[ Studio photos to come ]</span>
+      </div>
+    </section>
+
+    <section class="options" aria-label="Ways to use the studio">
+      {studio.options.map((o, i) => (
+        <div class={`option o${i}`}>
+          <span class="mono num">0{i + 1}</span>
+          <h2>{o.label}</h2>
+          <p>{o.body}</p>
+          <span class="mono note">{o.note}</span>
+        </div>
+      ))}
+    </section>
+
+    <section class="details">
+      <div class="col">
+        <h2 class="mono h">Rates</h2>
+        <table>
+          <tbody>
+            {studio.rates.map((r) => (
+              <tr>
+                <th scope="row">{r.item}<span>{r.detail}</span></th>
+                <td>{r.price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="col">
+        <h2 class="mono h">The space</h2>
+        <dl>
+          {studio.specs.map((s) => (
+            <div><dt class="mono">{s.k}</dt><dd>{s.v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p>Check dates, ask about kit, or plan a shoot.</p>
+      <a class="mono btn" href={`mailto:${mail}?subject=${subject}`}>Check availability →</a>
+      <span class="mono where">{studio.address}</span>
+    </section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hero { padding: clamp(24px, 4vw, 56px) var(--gutter) clamp(40px, 5vw, 72px); }
+  .eyebrow { color: var(--ink-soft); }
+  h1 {
+    margin: 14px 0 0;
+    font-weight: 700;
+    font-size: clamp(44px, 7vw, 104px);
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+  h1 span { display: block; }
+  .intro { margin: 22px 0 0; max-width: 40ch; font-weight: 300; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.45; color: var(--ink-soft); }
+  .frame {
+    margin-top: clamp(28px, 4vw, 48px);
+    aspect-ratio: 2.39 / 1;
+    display: flex; align-items: center; justify-content: center;
+    background-color: var(--plum);
+    background-image: radial-gradient(var(--peach) 1px, transparent 1.4px);
+    background-size: 6px 6px;
+    color: var(--cream);
+  }
+  .frame span { padding: 10px 14px; background: var(--plum); }
+
+  .options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: clamp(16px, 2vw, 28px);
+    padding: 0 var(--gutter) clamp(48px, 6vw, 88px);
+  }
+  .option { padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px; }
+  .o0 { background: var(--peach); }
+  .o1 { background: var(--lilac); }
+  .num { opacity: 0.7; }
+  .option h2 { margin: 0; font-weight: 700; font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.02em; line-height: 1.05; }
+  .option p { margin: 0; max-width: 42ch; font-size: 18px; line-height: 1.5; }
+  .note { margin-top: auto; padding-top: 10px; }
+
+  .details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(32px, 5vw, 72px);
+    padding: clamp(40px, 5vw, 72px) var(--gutter);
+    border-top: 1px solid var(--rule);
+  }
+  .h { margin: 0 0 18px; font-size: 12px; font-weight: 400; color: var(--ink-soft); }
+  table { width: 100%; border-collapse: collapse; }
+  tr { border-bottom: 1px solid var(--rule); }
+  th { text-align: left; font-weight: 700; font-size: 19px; padding: 16px 0; }
+  th span { display: block; margin-top: 4px; font-weight: 300; font-size: 15px; color: var(--ink-soft); }
+  td { text-align: right; font-family: var(--mono); font-size: 15px; white-space: nowrap; padding: 16px 0 16px 16px; }
+  dl { margin: 0; }
+  dl div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  dt { font-size: 11px; color: var(--ink-soft); padding-top: 4px; }
+  dd { margin: 0; font-size: 17px; }
+
+  .cta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px;
+    padding: clamp(40px, 5vw, 72px) var(--gutter);
+    background: var(--plum); color: var(--cream);
+  }
+  .cta p { margin: 0; flex: 1 1 360px; font-weight: 700; font-size: clamp(24px, 2.6vw, 36px); letter-spacing: -0.015em; }
+  .btn { padding: 14px 18px; background: var(--peach); color: var(--plum); }
+  .btn:hover { color: var(--plum); background: var(--cream); }
+  .where { flex-basis: 100%; color: var(--lilac); }
+</style>

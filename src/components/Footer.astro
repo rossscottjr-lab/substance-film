@@ -2,9 +2,6 @@
 import { site } from '../data/site';
 const mail = site.email.replace(/[\[\]]/g, '');
 ---
-<div class="signoff">
-  <img src="/wordmark-plum.png" alt="" aria-hidden="true" width="2002" height="310" loading="lazy" />
-</div>
 <footer id="contact" class="mono">
   <span>Substance Films — {site.location}</span>
   <a href={`mailto:${mail}`}>{site.email}</a>
@@ -20,14 +17,13 @@ const mail = site.email.replace(/[\[\]]/g, '');
 </footer>
 
 <style>
-  .signoff { padding: clamp(48px, 6vw, 88px) var(--gutter) 28px; border-top: 1px solid var(--rule); }
-  .signoff img { width: 100%; height: auto; }
   footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 16px 24px;
-    padding: 20px var(--gutter) 40px;
+    padding: 28px var(--gutter) 40px;
+    border-top: 1px solid var(--rule);
     color: var(--ink-soft);
   }
   footer a { color: var(--ink-soft); }
